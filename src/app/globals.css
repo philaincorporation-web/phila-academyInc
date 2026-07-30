@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FBFBFC;
+  color: #1A1F2E;
+}
+
+::selection {
+  background-color: #E30613;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #E30613;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Decorative circuit-line motif used across the brand */
+.circuit-line {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.circuit-node {
+  fill: currentColor;
+}
+
+.underline-flag {
+  position: relative;
+}
+.underline-flag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 3px;
+  width: 22px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Scroll-triggered animation opacity baseline */
+.animate-on-scroll {
+  opacity: 0;
+}
+
+.animate-on-scroll.animate-visible {
+  animation: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #E7E9F0 25%, #f0f1f5 50%, #E7E9F0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
