@@ -5,31 +5,28 @@ import { Clock, BarChart3, MonitorSmartphone, CheckCircle2, ArrowLeft } from "lu
 import { formations } from "@/lib/data";
 import { PrimaryButton } from "@/components/Button";
 import FormationCard from "@/components/FormationCard";
+import JsonLd from "@/components/JsonLd";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return formations.map((f) => ({ slug: f.slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
-  const formation = formations.find((f) => f.slug === params.slug);
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const formation = formations.find((f) => f.slug === slug);
   return {
-    title: formation
-      ? `${formation.title} — Phila Academy Inc`
-      : "Formation — Phila Academy Inc",
+    title: formation ? formation.title : "Formation",
     description: formation?.description,
+    alternates: { canonical: `/formations/${slug}` },
   };
 }
 
-export default function FormationDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const formation = formations.find((f) => f.slug === params.slug);
+export default async function FormationDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const formation = formations.find((f) => f.slug === slug);
   if (!formation) notFound();
 
   const related = formations
@@ -38,6 +35,22 @@ export default function FormationDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: formation.title,
+          description: formation.description,
+          url: absoluteUrl(`/formations/${formation.slug}`),
+          inLanguage: "fr",
+          provider: { "@type": "EducationalOrganization", name: SITE.name, sameAs: SITE.url },
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: formation.format === "En ligne" ? "Online" : formation.format === "Présentiel" ? "Onsite" : "Blended",
+            courseWorkload: formation.duration,
+          },
+        }}
+      />
       <section className="bg-white py-12 md:py-16">
         <div className="mx-auto max-w-page px-4 sm:px-6 md:px-10">
           <Link

@@ -25,6 +25,7 @@ export function PrimaryButton({
           size={17}
           strokeWidth={2.5}
           className="transition-transform group-hover:translate-x-1"
+          aria-hidden="true"
         />
       )}
     </>
@@ -48,8 +49,13 @@ export function GhostButton({
   children,
   className = "",
   onClick,
-}: Common & { href?: string; onClick?: () => void }) {
-  const classes = `inline-flex items-center justify-center rounded-pill border-2 border-pa-red px-5 py-2 font-body text-sm font-semibold text-pa-red transition-colors hover:bg-pa-red hover:text-white ${className}`;
+  tone = "red",
+}: Common & { href?: string; onClick?: () => void; tone?: "red" | "light" }) {
+  const toneClasses =
+    tone === "light"
+      ? "border-white text-white hover:bg-white hover:text-pa-navy"
+      : "border-pa-red text-pa-red hover:bg-pa-red hover:text-white";
+  const classes = `inline-flex items-center justify-center rounded-pill border-2 px-5 py-2 font-body text-sm font-semibold transition-colors ${toneClasses} ${className}`;
   if (href) {
     return (
       <Link href={href} className={classes}>
@@ -73,7 +79,8 @@ export function NavyButton({
   return href ? (
     <Link href={href} className={classes}>
       {children}
-      <ArrowRight size={17} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
+      <ArrowRight size={17} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1"
+          aria-hidden="true" />
     </Link>
   ) : (
     <button type="button" className={classes}>

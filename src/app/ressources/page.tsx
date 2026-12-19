@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { FileText, PlayCircle, Download, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Ressources — Phila Academy Inc",
+  title: "Ressources",
+  alternates: { canonical: "/ressources" },
   description:
     "Guides pratiques, webinaires et foire aux questions pour accompagner votre montée en compétences avec Phila Academy Inc.",
 };
