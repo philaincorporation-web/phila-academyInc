@@ -60,11 +60,6 @@ export default function HomePage() {
               <p className="font-display text-[13px] sm:text-[15px] font-semibold leading-snug text-pa-ink">
                 {title}
               </p>
-              <span
-                className={`h-[3px] w-8 rounded ${
-                  tone === "red" ? "bg-pa-red" : "bg-pa-navy"
-                }`}
-              />
             </div>
           ))}
         </div>

@@ -52,7 +52,6 @@ export default function HomePage() {
             <p className="mt-5 max-w-md font-display text-lg md:text-xl font-medium text-pa-ink/90">
               La formation d&apos;aujourd&apos;hui pour les leaders de demain.
             </p>
-            <span className="mt-4 block h-[3px] w-16 rounded bg-pa-red" />
             <p className="mt-5 max-w-md font-body text-[15px] leading-relaxed text-pa-slate">
               <strong className="text-pa-ink">Phila Academy Inc</strong> vous
               accompagne dans l&apos;acquisition de compétences numériques et
@@ -75,7 +74,7 @@ export default function HomePage() {
             <div className="absolute inset-x-6 top-0 -z-10 aspect-[4/5] rounded-blob bg-pa-red" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-blob shadow-2xl">
               <Image
-                src="/AAACUEIL3.png"
+                src="/AAACUEIL3.webp"
                 alt="Étudiante souriante portant des livres et un sac à dos"
                 fill
                 priority
@@ -126,11 +125,6 @@ export default function HomePage() {
               <p className="font-display text-[13px] sm:text-[15px] font-semibold leading-snug text-pa-ink">
                 {title}
               </p>
-              <span
-                className={`h-[3px] w-8 rounded ${
-                  tone === "red" ? "bg-pa-red" : "bg-pa-navy"
-                }`}
-              />
             </div>
           ))}
         </div>

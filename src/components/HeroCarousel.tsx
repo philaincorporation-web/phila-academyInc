@@ -103,7 +103,6 @@ export default function HeroCarousel() {
               <p className="mt-5 font-display text-lg font-medium text-white/90 md:text-xl">
                 {slide.subtitle}
               </p>
-              <span className="mt-4 block h-[3px] w-16 rounded bg-pa-red" />
               <p className="mt-5 max-w-md font-body text-[15px] leading-relaxed text-white/85">
                 {slide.description}
               </p>

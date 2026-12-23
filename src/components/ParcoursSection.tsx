@@ -48,7 +48,6 @@ export default function ParcoursSection() {
             <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-pa-navy sm:text-4xl">
               Votre parcours en 4 étapes
             </h2>
-            <span className="mt-5 block h-[3px] w-16 rounded bg-pa-red" />
             <p className="mt-5 max-w-lg font-body text-[15px] leading-relaxed text-pa-slate">
               Au-delà de la formation, nos mentors vous accompagnent de la
               définition de vos objectifs jusqu&apos;au bilan de vos résultats.

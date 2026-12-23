@@ -53,7 +53,6 @@ export default function AProposPage() {
               <br />
               INC
             </h1>
-            <span className="mt-5 block h-[3px] w-16 rounded bg-pa-red" />
 
             <p className="mt-5 max-w-md font-body text-[15px] leading-relaxed text-pa-slate">
               <strong className="text-pa-ink">PHILA ACADEMY INC</strong> est un
@@ -93,7 +92,6 @@ export default function AProposPage() {
                 Notre mission est simple&nbsp;: vous donner les compétences
                 d&apos;aujourd&apos;hui pour construire le monde de demain.
               </p>
-              <span className="mt-4 block h-[3px] w-10 rounded bg-pa-red" />
             </div>
           </div>
         </div>
@@ -174,11 +172,6 @@ export default function AProposPage() {
                   {value}
                 </p>
                 <p className="mt-1 font-body text-[13px] sm:text-[15px] text-pa-slate">{label}</p>
-                <span
-                  className={`mt-3 h-[3px] w-8 rounded ${
-                    tone === "navy" ? "bg-pa-navy" : "bg-pa-red"
-                  }`}
-                />
               </div>
             ))}
           </div>
