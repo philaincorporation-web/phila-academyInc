@@ -6,7 +6,8 @@ import CircuitMotif from "@/components/CircuitMotif";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "À propos — Phila Academy Inc",
+  title: "À propos",
+  alternates: { canonical: "/a-propos" },
   description:
     "Découvrez la mission, la vision et les valeurs de Phila Academy Inc, centre de formation dédié à la montée en compétences numériques et professionnelles.",
 };
@@ -42,9 +43,8 @@ const STATS = [
 export default function AProposPage() {
   return (
     <>
-      {/* HERO */}
-      <ScrollReveal>
-<section className="relative overflow-hidden pb-20 pt-16 md:pb-24 md:pt-20">
+      {/* HERO (pas de ScrollReveal : visible dès le chargement) */}
+      <section className="relative overflow-hidden pb-20 pt-16 md:pb-24 md:pt-20">
         <div className="mx-auto grid max-w-page items-center gap-10 px-4 sm:px-6 md:px-10 lg:grid-cols-[1fr_1.05fr]">
           <div className="animate-fade-up">
             <p className="eyebrow text-sm text-pa-red">À propos de</p>
@@ -66,7 +66,7 @@ export default function AProposPage() {
             </p>
 
             <div className="mt-8">
-              <GhostButton href="/formations">Découvrir notre histoire</GhostButton>
+              <GhostButton href="/formations">Découvrir nos formations</GhostButton>
             </div>
           </div>
 
@@ -76,8 +76,8 @@ export default function AProposPage() {
             <div className="absolute inset-x-10 top-4 -z-10 aspect-[4/5] rounded-blob bg-pa-red" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-blob shadow-2xl">
               <Image
-                src="/PPPROP.png"
-                alt="Équipe de formateurs Phila Academy autour d&apos;un ordinateur portable"
+                src="/PPPROP.webp"
+                alt="Équipe de formateurs Phila Academy autour d’un ordinateur portable"
                 fill
                 priority
                 sizes="(max-width: 640px) 360px, (max-width: 768px) 400px, 460px"
@@ -98,7 +98,6 @@ export default function AProposPage() {
           </div>
         </div>
       </section>
-      </ScrollReveal>
 
       {/* ENGAGEMENT */}
       <ScrollReveal>
@@ -110,7 +109,7 @@ export default function AProposPage() {
         <div className="mx-auto max-w-page px-4 sm:px-6 md:px-10 text-center">
           <p className="eyebrow text-sm text-pa-red">Notre engagement</p>
           <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-pa-navy">
-            Formater; Accompagner; Transformer.
+            Former. Accompagner. Transformer.
           </h2>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">

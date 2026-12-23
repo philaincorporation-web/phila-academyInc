@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="256" fill="#E30613"/>
+  <path d="M136 140h240a32 32 0 0 1 32 32v150a32 32 0 0 1-32 32H226l-70 56v-56h-20a32 32 0 0 1-32-32V172a32 32 0 0 1 32-32z" fill="#FFFFFF"/>
+  <rect x="136" y="172" width="42" height="42" fill="#0B2265"/>
+  <text x="272" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" fill="#E30613">pa</text>
+</svg>

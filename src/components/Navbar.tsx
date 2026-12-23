@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -24,26 +24,27 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-pa-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-page items-center justify-between px-4 sm:px-6 md:px-10 py-3 md:py-4">
-<Link
-  href="/"
-  className="relative h-16 w-[190px] sm:h-16 sm:w-[240px] md:h-20 md:w-[300px] lg:h-24 lg:w-[340px] shrink-0"
-  aria-label="Phila Academy Inc — accueil"
->
-  <Image
-    src="/philaAcademyLogo.png"
-    alt="Phila Academy Inc"
-    fill
-    priority
-    sizes="(max-width: 740px) 290px, (max-width: 868px) 340px, (max-width: 1324px) 322px, 440px"
-    className="object-contain object-left"
-  />
-</Link>
+        <Link
+          href="/"
+          className="relative h-12 w-[78px] shrink-0 sm:h-14 sm:w-[90px] lg:h-16 lg:w-[103px]"
+          aria-label="Phila Academy Inc — accueil"
+        >
+          <Image
+            src="/philaAcademyLogo.webp"
+            alt="Phila Academy Inc"
+            fill
+            priority
+            sizes="110px"
+            className="object-contain object-left"
+          />
+        </Link>
 
         <nav className="hidden items-center gap-6 lg:flex">
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               className={`font-body text-[15px] font-medium transition-colors ${
                 isActive(link.href)
                   ? "underline-flag text-pa-red"
@@ -60,7 +61,7 @@ export default function Navbar() {
             href="/connexion"
             className="inline-flex items-center justify-center rounded-pill bg-pa-red px-5 sm:px-7 py-2.5 sm:py-3 font-body text-[15px] font-semibold text-white transition-colors hover:bg-pa-red-dark"
           >
-            Se connecter
+            Espace apprenant
           </Link>
         </div>
 
@@ -71,7 +72,7 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-pa-line text-pa-navy lg:hidden"
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
       </div>
 
@@ -82,6 +83,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={`rounded-lg px-3 py-3 font-body text-[15px] font-medium ${
                   isActive(link.href)
@@ -98,7 +100,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-4 flex items-center justify-center rounded-pill bg-pa-red px-7 py-3 font-body text-[15px] font-semibold text-white"
           >
-            Se connecter
+            Espace apprenant
           </Link>
         </div>
       )}

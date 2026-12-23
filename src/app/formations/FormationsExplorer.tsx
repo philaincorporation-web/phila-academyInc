@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { categories, formations } from "@/lib/data";
 import FormationCard from "@/components/FormationCard";
 
-const CATEGORY_PARAM_MAP: Record<string, (typeof categories)[number]> = {
+type Category = (typeof categories)[number];
+
+const CATEGORY_PARAM_MAP: Record<string, Category> = {
   Numerique: "Numérique",
   Pro: "Développement pro",
   Leadership: "Leadership",
@@ -14,22 +16,19 @@ const CATEGORY_PARAM_MAP: Record<string, (typeof categories)[number]> = {
 
 export default function FormationsExplorer() {
   const searchParams = useSearchParams();
-  const [active, setActive] = useState<(typeof categories)[number]>("Toutes");
+  const param = searchParams.get("categorie");
+  const fromUrl: Category = (param && CATEGORY_PARAM_MAP[param]) || "Toutes";
 
-  useEffect(() => {
-    const param = searchParams.get("categorie");
-    if (param && CATEGORY_PARAM_MAP[param]) {
-      setActive(CATEGORY_PARAM_MAP[param]);
-    }
-  }, [searchParams]);
+  // Le choix de l'utilisateur prime, tant que le paramètre d'URL ne change pas
+  // (ex. clic sur un lien du footer pendant qu'on est déjà sur la page).
+  const [choice, setChoice] = useState<{ param: string | null; cat: Category } | null>(null);
+  const active = choice && choice.param === param ? choice.cat : fromUrl;
+  const setActive = (cat: Category) => setChoice({ param, cat });
 
-  const filtered = useMemo(
-    () =>
-      active === "Toutes"
+  const filtered =
+    active === "Toutes"
         ? formations
-        : formations.filter((f) => f.category === active),
-    [active]
-  );
+        : formations.filter((f) => f.category === active);
 
   return (
     <>
@@ -39,6 +38,7 @@ export default function FormationsExplorer() {
             key={cat}
             type="button"
             onClick={() => setActive(cat)}
+            aria-pressed={active === cat}
             className={`rounded-pill border px-3 sm:px-5 py-2 font-body text-sm font-semibold transition-colors ${
               active === cat
                 ? "border-pa-red bg-pa-red text-white"
