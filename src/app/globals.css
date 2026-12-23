@@ -60,3 +60,12 @@ body {
   text-transform: uppercase;
   font-weight: 700;
 }
+
+/* Bouton du chatbot Chatbase : icône Phila Academy à la place de l'icône par défaut.
+   Quand la fenêtre est ouverte (aria-expanded="true"), on laisse la croix de Chatbase. */
+#chatbase-bubble-button:not([aria-expanded="true"]) {
+  background: #e30613 url("/chatbot/chat-icon.svg") center / 62% no-repeat !important;
+}
+#chatbase-bubble-button:not([aria-expanded="true"]) > * {
+  opacity: 0 !important;
+}

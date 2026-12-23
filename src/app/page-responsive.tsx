@@ -52,7 +52,6 @@ export default function HomePage() {
             <p className="mt-5 max-w-md font-display text-lg md:text-xl font-medium text-pa-ink/90">
               La formation d&apos;aujourd&apos;hui pour les leaders de demain.
             </p>
-            <span className="mt-4 block h-[3px] w-16 rounded bg-pa-red" />
             <p className="mt-5 max-w-md font-body text-[15px] leading-relaxed text-pa-slate">
               <strong className="text-pa-ink">Phila Academy Inc</strong> vous
               accompagne dans l&apos;acquisition de compétences numériques et
@@ -126,11 +125,6 @@ export default function HomePage() {
               <p className="font-display text-[13px] sm:text-[15px] font-semibold leading-snug text-pa-ink">
                 {title}
               </p>
-              <span
-                className={`h-[3px] w-8 rounded ${
-                  tone === "red" ? "bg-pa-red" : "bg-pa-navy"
-                }`}
-              />
             </div>
           ))}
         </div>
