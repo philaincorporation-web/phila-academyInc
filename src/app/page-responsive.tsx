@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="absolute inset-x-6 top-0 -z-10 aspect-[4/5] rounded-blob bg-pa-red" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-blob shadow-2xl">
               <Image
-                src="/AAACUEIL3.png"
+                src="/AAACUEIL3.webp"
                 alt="Étudiante souriante portant des livres et un sac à dos"
                 fill
                 priority
